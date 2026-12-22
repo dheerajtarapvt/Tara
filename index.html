@@ -55,6 +55,7 @@ h1{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
 .tile{position:relative}
 .plus{position:absolute;inset:0;z-index:2;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:#fff;background:linear-gradient(160deg,#128260,#0a5c45);box-shadow:0 0 0 4px #5fe0b3;animation:pop .35s cubic-bezier(.2,.9,.3,1);transition:opacity .3s}
 .plus svg{width:44px;padding:9px;border-radius:50%;background:#ffffff2e}
+.plus.un{background:linear-gradient(160deg,#a65a00,#7a3f00);box-shadow:0 0 0 4px #ffc46b}
 .plus b{font-size:18px}
 .plus button{min-height:42px;padding:0 24px;margin-top:8px;border:0;border-radius:12px;background:#ffd166;color:#3a2600;font-weight:700}
 .plus button:hover{background:#ffdf94}
@@ -101,8 +102,9 @@ h1{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
 .exp .hero{display:block;min-height:0;padding:0}
 .exp .lead{display:none}
 .exp .tiles{height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:14px}
-.exp footer{flex:none;padding:10px 0}
-.hit,.add,.big,.nm i{transition:padding .5s,margin .5s,font-size .5s,min-height .5s,width .5s,height .5s,background .2s}
+.exp footer{flex:none}
+.exp #home{padding-bottom:12px}
+.hit,.add,.big,.nm i{transition:padding .4s cubic-bezier(.22,1,.36,1),margin .4s cubic-bezier(.22,1,.36,1),font-size .4s cubic-bezier(.22,1,.36,1),min-height .4s,width .4s,height .4s,background .2s}
 .v .hit{padding:14px 16px 4px;min-height:0;display:flex;flex-direction:column;justify-content:flex-start}
 .v .big{font-size:27px;margin:6px 0}
 .v .nm i{width:32px;height:32px;border-radius:10px}
@@ -149,7 +151,7 @@ h2{font-size:24px;letter-spacing:-.02em;line-height:1.2}
 .head .field{width:240px}
 .row{display:grid;grid-template-columns:142px minmax(0,1.5fr) 116px 124px 116px 116px 168px 88px;gap:14px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);border-radius:12px;position:relative}
 .row:hover{background:var(--mist)}
-.row.h{font-size:14px;color:var(--mut);background:none;padding-block:6px;border-radius:0}
+.row.h{font-size:14px;font-weight:700;color:var(--ink);background:none;padding-block:6px;border-radius:0}
 .r{text-align:right}
 .row b{font-weight:600}
 .row .mut{display:block}
@@ -157,6 +159,9 @@ h2{font-size:24px;letter-spacing:-.02em;line-height:1.2}
 .due{border-radius:12px;padding:6px 12px;background:var(--mist);line-height:1.3}
 .due b{display:block;font-size:17px;font-weight:700}
 .due span{font-size:13px}
+button.due{position:relative;display:block;width:100%;border:0;text-align:left;color:inherit;font-weight:400}
+button.due>svg{position:absolute;top:5px;right:5px;width:13px;opacity:.65}
+button.due:hover{box-shadow:0 0 0 2px currentColor}button.due:hover>svg{opacity:1}
 .due.red{background:var(--redbg);color:var(--red)}
 .due.amb{background:var(--ambbg);color:var(--amb)}
 .due.ok{background:var(--okbg);color:var(--ok)}
@@ -176,7 +181,7 @@ h2{font-size:24px;letter-spacing:-.02em;line-height:1.2}
 .sec{display:flex;justify-content:space-between;gap:10px;padding:26px 14px 8px;font-weight:700}
 .empty{padding:36px 16px;text-align:center;color:var(--mut);background:var(--mist);border-radius:16px}
 .lb{display:none;color:var(--mut);font-size:13px}
-@container(max-width:1120px){.row{grid-template-columns:114px minmax(0,1fr) 92px 100px 92px 100px 146px 72px;gap:8px;padding-inline:10px;font-size:15px}.row .mut{font-size:13px}.due{padding:6px 9px}.due b{font-size:15px}.due span{font-size:12px}.st{padding:0 8px;gap:6px}.acts .ic{width:36px}}
+@container(max-width:1120px){.row.h{font-size:14px!important}.row{grid-template-columns:114px minmax(0,1fr) 92px 100px 92px 100px 146px 72px;gap:8px;padding-inline:10px;font-size:15px}.row .mut{font-size:13px}.due{padding:6px 9px}.due b{font-size:15px}.due span{font-size:12px}.st{padding:0 8px;gap:6px}.acts .ic{width:36px}}
 @container(max-width:860px){.row.h{display:none}.lb{display:block}.row{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px;padding:16px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--card)}.row>*{grid-column:span 2}.row{font-size:16px}.acts .ic{width:44px}.row>.who{grid-column:span 4}.row>.r{text-align:left}.row>.sw{grid-column:span 2}.acts{align-self:end}.sec{padding-inline:2px}}
 @container(max-width:430px){.find{width:100%}.head .field{width:100%}.row{padding:14px;gap:10px 8px;font-size:15px}.row>.due{grid-column:span 3;order:-1}.row>.who{grid-column:span 6;order:-2}.row>.dt{grid-column:span 3;order:-1}.row>.r{grid-column:span 3}.row>.sw{grid-column:span 4}}
 </style>
@@ -201,13 +206,19 @@ h2{font-size:24px;letter-spacing:-.02em;line-height:1.2}
 @container(max-width:860px){.pl .row{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:560px){.sum{grid-template-columns:1fr;gap:10px}.sum div+div{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}}
 footer .mut{color:light-dark(#304a77,#cfdcf0)}
-footer>#who,footer>.btn{flex:none}
 .by b{color:light-dark(#13479e,#a9c8f8);font-weight:600}
-@media(min-width:761px){main>footer{display:grid;grid-template-columns:1fr auto 1fr}footer>.btn{justify-self:end}}
-@media(max-width:760px){.by{order:3;width:100%;text-align:center}}
+
 footer .btn{background:light-dark(#ffffffb3,#ffffff1f);border-color:light-dark(#9db9e3,#ffffff3d);color:light-dark(#0c2a5c,#fff)}
 footer .btn:hover{background:light-dark(#fff,#ffffff33)}
-footer{padding:8px 0 20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+body{display:flex;flex-direction:column;min-height:100svh}
+main{flex:1;width:100%;display:flex;flex-direction:column}
+.back,#profit .sheet{margin-bottom:20px}
+footer{position:sticky;bottom:0;z-index:3;margin-top:auto;padding:8px 0;display:grid;grid-template-columns:1fr auto 1fr;gap:0 12px;align-items:center;--fb:light-dark(#eaf2fe,#122a54);background:var(--fb);box-shadow:0 0 0 100vmax var(--fb),0 -1px 0 100vmax #0000;clip-path:inset(0 -100vmax)}
+footer::before{content:"";position:absolute;inset:0 -100vmax auto;height:1px;background:light-dark(#b5cbea,#ffffff26)}
+footer>.btn{justify-self:end}
+#mob footer{flex:none;padding:8px 16px}
+.out footer{--fb:transparent}.out .by{visibility:visible}
+@media(max-width:760px){footer{grid-template-columns:1fr auto}.by{grid-row:2;grid-column:1;font-size:13px}footer>.btn{grid-row:1/3;grid-column:2}.out .by{grid-column:1/-1;text-align:center}}
 </style>
 <div id="profit" hidden>
   <section class="back"><button class="btn" data-go="home">← Back to dashboard</button>
@@ -230,7 +241,7 @@ form{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 form>*{grid-column:1/-1}
 form .seg label{flex:1}
 form>.hf{grid-column:auto}
-#prev{align-content:center}#prev b{font-size:16px}
+#prev b{font-size:16px}
 .dh{display:flex;justify-content:space-between;align-items:center}
 .l{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
 .err{color:var(--red);font-size:14px;margin-top:4px}
@@ -290,13 +301,14 @@ html:has(dialog[open]){overflow:hidden}
 #ask{width:min(440px,calc(100vw - 24px))}
 .ask{padding:24px;display:grid;gap:14px}
 #aD{overflow-wrap:anywhere}#aD ul{margin:0;padding:12px 14px;list-style:none;border-radius:12px;background:var(--mist);display:grid;gap:6px}
+.warn{display:flex;gap:10px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--redbg);color:var(--red)}.warn svg{width:26px;flex:none}
 #aD li{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between}
 .btn.risk,.btn.risk:hover{background:#b81d2c;color:#fff}
 fieldset{border:0;margin:0;padding:0}
 legend{padding:0}
 .prev{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;align-items:center}
 .ft{display:flex;gap:10px;justify-content:flex-end}
-#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);opacity:0;visibility:hidden;background:#081c40;color:#fff;border-radius:14px;padding:8px 8px 8px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 14px 40px #03060f66;transition:transform .4s cubic-bezier(.2,.9,.3,1),opacity .3s,visibility .3s;width:max-content;max-width:calc(100vw - 24px);min-height:56px;z-index:5}
+#toast{position:fixed;left:50%;bottom:82px;transform:translate(-50%,160px);opacity:0;visibility:hidden;background:#081c40;color:#fff;border-radius:14px;padding:8px 8px 8px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 14px 40px #03060f66;transition:transform .4s cubic-bezier(.2,.9,.3,1),opacity .3s,visibility .3s;width:max-content;max-width:calc(100vw - 24px);min-height:56px;z-index:5}
 #toast{background:#0c6b50;font-weight:600;box-shadow:0 0 0 3px #ffffffb3,0 14px 40px #03060f66}#toast.no{background:#a01d2b}
 #toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 #toast button{border:0;background:#ffffff26;color:#fff;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600}
@@ -322,7 +334,8 @@ legend{padding:0}
   <div class="hf"><label class="l" for="fDisc">Discount (₹), optional</label><input class="field" id="fDisc" type="number" min="0" step="0.01" inputmode="decimal"></div>
   <p class="mut" id="netT" hidden></p>
   <div class="hf"><label class="l" for="fDays">Days to pay</label><input class="field" id="fDays" type="number" min="0" max="3650" step="1" inputmode="numeric" required></div>
-  <div class="hf due prev" id="prev" aria-live="polite"></div>
+  <div class="hf"><span class="l" id="dueL">Or pick the due date</span><button type="button" class="field pick" id="fDueB" aria-labelledby="dueL fDueT" aria-haspopup="dialog"><span class="n" id="fDueT"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4.5" width="14" height="12.5" rx="3"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg></button></div>
+  <div class="due prev" id="prev" aria-live="polite"></div>
   <fieldset><legend class="l">Payment</legend><div class="seg"><label><input type="radio" name="status" value="none"><span>Not paid</span></label><label><input type="radio" name="status" value="part"><span>Partially paid</span></label><label><input type="radio" name="status" value="full"><span>Fully paid</span></label></div></fieldset>
   <div id="paidBox"><label class="l" for="fPaid">Amount paid so far (₹)</label><input class="field" id="fPaid" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
   <div class="ft"><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn pri" id="save"></button></div>
@@ -451,6 +464,7 @@ function setPreset(p){
 const phone=matchMedia('(max-width:760px),(max-height:480px)'),mob=$('#mob'),sheet=$('#panel .sheet'),desk=sheet.parentElement;
 function shell(){
   const m=phone.matches,host=m?$('#mob .mbody'):desk;if(sheet.parentElement!==host)host.append(sheet);
+  const fh=open&&m?mob:$('main'),ft=$('footer');if(ft.parentElement!==fh)fh.append(ft);
   if(open){$('#mT').textContent=open==='revenue'?'Revenue':'Expenses';$('#mAdd').textContent=open==='revenue'?'+ Revenue':'+ Expense';$('#mAdd').dataset.add=open;$('#pAdd').textContent=$('#mAdd').textContent;$('#pAdd').dataset.add=open}
   if(open&&m){mob.classList.remove('out');if(!mob.open){mob.showModal();$('#mob .mbody').scrollTop=0}}
   else if(mob.open){mob.classList.add('out');setTimeout(()=>{if(mob.classList.contains('out')){mob.classList.remove('out');mob.close()}},190)}
@@ -458,7 +472,7 @@ function shell(){
 }
 /* tiles travel one after another between the row and the left column */
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAP=450; /* milliseconds between one tile and the next */
+const GAP=200; /* milliseconds between one tile and the next */
 let moves=[];
 function arrange(on){
   const B=document.body,P=$('#panel');P.inert=!on;
@@ -468,14 +482,14 @@ function arrange(on){
   B.classList.toggle('exp',on);
   if(calm()||!was[0].width||$('#home').hidden){T.forEach(t=>t.classList.toggle('v',on));hero.classList.remove('moving');return}
   hero.classList.add('moving');scrollTo(0,0);
-  const gap=on?GAP:120,ease='cubic-bezier(.3,.8,.2,1)',now=T.map(t=>t.getBoundingClientRect());
+  const gap=on?GAP:80,ease='cubic-bezier(.22,1,.36,1)',now=T.map(t=>t.getBoundingClientRect());
   T.forEach((t,i)=>{
     const a=was[i],b=now[i];
     moves.push(setTimeout(()=>t.classList.toggle('v',on),i*gap));
-    moves.push(t.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`,width:a.width+'px',height:a.height+'px'},{transform:'none',width:b.width+'px',height:b.height+'px'}],{duration:650,delay:i*gap,easing:ease,fill:'backwards'}));
+    moves.push(t.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`,width:a.width+'px',height:a.height+'px'},{transform:'none',width:b.width+'px',height:b.height+'px'}],{duration:600,delay:i*gap,easing:ease,fill:'backwards'}));
   });
-  moves.push(setTimeout(()=>hero.classList.remove('moving'),2*gap+660));
-  if(on)moves.push(P.animate([{opacity:0,transform:'translateX(40px)'},{opacity:1,transform:'none'}],{duration:500,delay:2*gap+250,easing:ease,fill:'backwards'}));
+  moves.push(setTimeout(()=>hero.classList.remove('moving'),2*gap+610));
+  if(on)moves.push(P.animate([{opacity:0,transform:'translateX(40px)'},{opacity:1,transform:'none'}],{duration:480,delay:2*gap+80,easing:ease,fill:'backwards'}));
   else moves.push($('.lead').animate([{opacity:0},{opacity:1}],{duration:500,delay:300,fill:'backwards'}));
 }
 const shut=()=>{open=null;$('#q').value='';render()};
@@ -488,9 +502,9 @@ phone.addEventListener('change',()=>render());
 const I={edit:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16l1-4 8-8 3 3-8 8zM11 6l3 3"/></svg>',del:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h12M8 6V4h4v2M6 6l.7 10h6.600L14 6M8.500 9v4M11.500 9v4"/></svg>'};
 const CV=$('#range .cv').outerHTML;
 const ST={none:'Not paid',part:'Partially paid',full:'Fully paid'};
-function dueCell(b){
-  if(b.status==='full')return `<div class="due ok"><b>Paid</b><span class="n">Due ${fmt(dueOn(b))}</span></div>`;
-  const n=left(b);return `<div class="due ${tone(n)}"><b>${leftTxt(n)}</b><span class="n">Due ${fmt(dueOn(b))}</span></div>`;
+function dueCell(b,dateFirst){
+  const f=b.status==='full',n=left(b),d=fmt(dueOn(b)),t=f?'Paid':leftTxt(n);
+  return `<button type="button" class="due ${f?'ok':tone(n)}" data-due="${esc(b.id)}" title="Change due date" aria-label="${t}, due ${d}. Change due date for ${esc(b.party+' '+b.bill)}"><b>${dateFirst?d:t}</b><span class="n">${dateFirst?t:'Due '+d}</span>${I.edit}</button>`;
 }
 const whoCell=(b,tag)=>`<div class="who"><b>${esc(b.party)}</b><span class="mut">${esc(b.bill)} ${tag?`<span class="tag">${tag}</span>`:''}</span></div>`;
 const dateCell=b=>`<div class="dt"><span class="lb">Bill date</span><span class="n">${fmt(b.date)}</span><span class="mut n">${+b.days} days to pay</span></div>`;
@@ -515,7 +529,7 @@ function render(fresh){
   $$('.tile[data-t]').forEach(t=>{const on=t.dataset.t===open;t.classList.toggle('on',on);t.querySelector('.hit').setAttribute('aria-expanded',on);t.querySelector('.tx').textContent=on?'Click to close':'Click to see details';t.querySelector('.see').textContent=on?'Click here to close':'Click here to see details'});
   const wide=document.body.classList.contains('exp'),enter=open&&open!==drawn;drawn=open;
   shell();
-  if(open)drawList(fresh,enter?(!wide&&document.body.classList.contains('exp')?2*GAP+400:80):null);
+  if(open)drawList(fresh,enter?(!wide&&document.body.classList.contains('exp')?2*GAP+220:40):null);
   drawProfit();
 }
 let drawn=null; /* which list is on screen, so its rows arrive one by one only when it opens */
@@ -534,7 +548,7 @@ function drawList(fresh,enter=null){
     h+(due.length?due.map(row).join(''):'<p class="empty">Nothing pending. Every bill here is fully paid.</p>')+(done.length?`<div class="sec"><span>Fully paid</span><span class="n">${inr(sum(done,net))}</span></div>`+done.map(row).join(''):'');
   $('#list').scrollTop=enter===null?keep:0;
   if(calm())return;
-  if(enter!==null){$$('#list .row[data-id]').slice(0,14).forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:350,delay:enter+i*90,easing:'ease-out',fill:'backwards'}));if(!fresh)return}
+  if(enter!==null){$$('#list .row[data-id]').slice(0,14).forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:380,delay:enter+i*45,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));if(!fresh)return}
   $$('#list .row[data-id]').forEach(el=>{
     const id=el.dataset.id;
     const ease='cubic-bezier(.25,.8,.2,1)';
@@ -548,7 +562,7 @@ function drawProfit(){
   $('#cR').textContent=inr(r);$('#cE').textContent=inr(x);$('#cP').textContent=inr(r-x);
   $('#pd').textContent=`Paid and unpaid bills dated or cleared ${fmt(from)} to ${fmt(to)}, earliest due date first`;
   const L=P.filter(b=>k==='all'||b.type===k).sort(byDue);
-  $('#plist').innerHTML=L.length?`<div class="row h"><span>Due date</span><span>Name</span><span>Bill date</span><span class="r">Bill amount</span><span class="r">Paid</span><span class="r">Remaining</span><span>Payment</span></div>`+L.map(b=>`<div class="row"><div class="due ${b.status==='full'?'ok':tone(left(b))}"><b class="n">${fmt(dueOn(b))}</b><span>${b.status==='full'?'Paid':leftTxt(left(b))}</span></div>${whoCell(b,b.type==='revenue'?'Revenue':'Expense')}${dateCell(b)}<div class="r"><span class="lb">Bill amount</span><span class="n">${inr(b.amount)}</span>${b.disc?`<span class="mut n">−${inr(b.disc)} discount</span>`:''}</div><div class="r"><span class="lb">Paid</span><b class="n">${b.paid?b.type==='revenue'?'+':'−':''}${inr(b.paid)}</b></div><div class="r"><span class="lb">Remaining</span><b class="n">${inr(rem(b))}</b></div><div><span class="lb">Payment</span>${ST[b.status]}</div></div>`).join(''):'<p class="empty">No bills in these dates.</p>';
+  $('#plist').innerHTML=L.length?`<div class="row h"><span>Due date</span><span>Name</span><span>Bill date</span><span class="r">Bill amount</span><span class="r">Paid</span><span class="r">Remaining</span><span>Payment</span></div>`+L.map(b=>`<div class="row">${dueCell(b,true)}${whoCell(b,b.type==='revenue'?'Revenue':'Expense')}${dateCell(b)}<div class="r"><span class="lb">Bill amount</span><span class="n">${inr(b.amount)}</span>${b.disc?`<span class="mut n">−${inr(b.disc)} discount</span>`:''}</div><div class="r"><span class="lb">Paid</span><b class="n">${b.paid?b.type==='revenue'?'+':'−':''}${inr(b.paid)}</b></div><div class="r"><span class="lb">Remaining</span><b class="n">${inr(rem(b))}</b></div><div><span class="lb">Payment</span>${ST[b.status]}</div></div>`).join(''):'<p class="empty">No bills in these dates.</p>';
 }
 /* ---------- saving, undo ---------- */
 let timer;
@@ -570,7 +584,8 @@ function commit(next,msg,fresh,action){
   /* undo puts back only the bills this action touched, never other people's later changes */
   const was=new Map(old.map(b=>[b.id,b])),now=new Map(next.map(b=>[b.id,b]));
   const hit=new Set([...was.keys(),...now.keys()].filter(id=>!same(was.get(id),now.get(id))));
-  toast(msg,'Undo',()=>{const cur=bills,back=cur.filter(b=>!hit.has(b.id)).concat(old.filter(b=>hit.has(b.id)));bills=back;render();push(cur,back)});
+  toast(msg,'Undo',()=>{const cur=bills,back=cur.filter(b=>!hit.has(b.id)).concat(old.filter(b=>hit.has(b.id)));bills=back;render();push(cur,back);
+    const id=[...hit][0],o=was.get(id),n=now.get(id),x=o||n;toast(o?`Undone: ${x.party} is back as it was`:`Undone: ${x.party} line removed`);tilePop(x.type,'Undone',o?'Back as it was':'Line removed',true)});
 }
 function ask(title,html,yes,risk){
   return new Promise(done=>{
@@ -580,11 +595,11 @@ function ask(title,html,yes,risk){
 }
 async function remove(id){
   const x=bills.find(b=>b.id===id);if(!x)return;
-  if(!await ask('Delete this bill?',`<ul><li><span>${x.type==='revenue'?'Customer':'Vendor'}</span><b>${esc(x.party)}</b></li><li><span>Bill number</span><b>${esc(x.bill)}</b></li><li><span>Amount</span><b class="n">${inr(net(x))}</b></li></ul>`,'Yes, delete',true))return;
+  if(!await ask('Delete this bill?',`<ul><li><span>${x.type==='revenue'?'Customer':'Vendor'}</span><b>${esc(x.party)}</b></li><li><span>Bill number</span><b>${esc(x.bill)}</b></li><li><span>Amount</span><b class="n">${inr(net(x))}</b></li></ul><p class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3.500L22 20.500H2zM12 10v5M12 17.200v.6"/></svg><span><b>Caution:</b> this action cannot be undone.</span></p>`,'Yes, delete',true))return;
   const el=$(`#list .row[data-id="${CSS.escape(id)}"]`),b=bills.find(x=>x.id===id);
   if(!b)return;
   if(el&&!matchMedia('(prefers-reduced-motion:reduce)').matches){el.style.pointerEvents='none';await el.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(40px)'}],{duration:220,easing:'ease-in',fill:'forwards'}).finished}
-  commit(bills.filter(x=>x.id!==id),b.party+' deleted');
+  commit(bills.filter(x=>x.id!==id),b.party+' deleted',null,['OK']);
 }
 function setStatus(id,s){
   const b=bills.find(x=>x.id===id);
@@ -596,7 +611,7 @@ function setStatus(id,s){
 const F=$('#f'),val=n=>F.querySelector(`[name=${n}]:checked`).value,pick=(n,v)=>F.querySelector(`[name=${n}][value=${v}]`).checked=true;
 function openForm(type,b,status){
   if(!b&&full()){toast(`The test login can hold ${TEST_LIMIT} bills. Delete one to add another.`);return}
-  editing=b||null;F.reset();errs({});
+  editing=b||null;duePick='';F.reset();errs({});
   pick('type',type);pick('status',status||(b?b.status:'none'));$('#kinds').hidden=!!b;
   $('#fDate').value=b?b.date:today();$('#fDays').value=b?b.days:15;
   if(b){$('#fParty').value=b.party;$('#fBill').value=b.bill;$('#fAmt').value=b.amount;$('#fDisc').value=b.disc||'';if(b.status==='part')$('#fPaid').value=b.paid}
@@ -607,6 +622,10 @@ function closeForm(){
   const d=$('#dlg');if(!d.open)return;d.classList.add('out');
   setTimeout(()=>{d.close();d.classList.remove('out');if(editing){editing=null;render()}},170);
 }
+/* days and due date always match: change one and the other follows */
+let duePick=''; /* set when the due date was chosen on the calendar, so a new bill date keeps it */
+const dueNow=()=>{const n=$('#fDays').value;return n!==''&&+n>=0&&+n<=3650?plus($('#fDate').value,Math.floor(+n)):''};
+const setDue=d=>{duePick=d;$('#fDays').value=Math.max(0,num(d)-num($('#fDate').value));$('#fDays').dispatchEvent(new Event('input',{bubbles:true}));duePick=d};
 function sync(){
   const t=val('type'),rev=t==='revenue',s=val('status');
   $('#dt').textContent=(editing?'Edit ':'Add ')+t;$('#partyL').textContent=rev?'Customer name':'Vendor name';$('#save').textContent=editing?'Save changes':'Save '+t;
@@ -614,7 +633,7 @@ function sync(){
   $('#sug').innerHTML=(editing?[]:names.slice(0,3)).map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join('');
   const am=+$('#fAmt').value,di=+$('#fDisc').value;$('#netT').hidden=!(am>0&&di>0&&di<am);$('#netT').textContent='To pay after discount: '+inr(r2(am-di));
   $('#paidBox').hidden=s!=='part';$('#fDateT').textContent=fmt($('#fDate').value);
-  const d=$('#fDate').value,n=$('#fDays').value,P=$('#prev');
+  const d=$('#fDate').value,n=$('#fDays').value,P=$('#prev'),dd=dueNow();$('#fDueT').textContent=dd?fmt(dd):'Pick a date';
   if(d&&n!==''&&+n>=0&&+n<=3650){const b={date:d,days:Math.floor(+n)},k=left(b);P.className='due prev '+(s==='full'?'ok':tone(k));P.innerHTML=`<span>Due on ${fmt(dueOn(b))}</span><b class="n">${s==='full'?'Paid':leftTxt(k)}</b>`}
   else{P.className='due prev';P.textContent='Enter the bill date and days to see the due date'}
 }
@@ -623,7 +642,7 @@ function errs(E){
   $$('#f .err').forEach(e=>e.remove());$$('#f .bad').forEach(e=>e.classList.remove('bad'));
   Object.entries(E).forEach(([id,msg],i)=>{const el=$('#'+id),p=document.createElement('p');p.className='err';p.setAttribute('role','alert');p.textContent=msg;el.classList.add('bad');el.after(p);if(!i)el.focus()});
 }
-F.addEventListener('input',e=>{if(e.target.classList.contains('bad')){e.target.classList.remove('bad');e.target.nextElementSibling.remove()}sync()});
+F.addEventListener('input',e=>{if(e.target.id==='fDays')duePick='';if(e.target.classList.contains('bad')){e.target.classList.remove('bad');e.target.nextElementSibling.remove()}sync()});
 F.addEventListener('submit',e=>e.preventDefault());
 F.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();save()}});
 $('#save').addEventListener('click',()=>save());
@@ -636,12 +655,12 @@ function sameBill(no){
 }
 $('#fBill').addEventListener('change',()=>{const el=$('#fBill'),m=sameBill(el.value.trim());if(m&&!el.classList.contains('bad')){const p=document.createElement('p');p.className='err';p.setAttribute('role','alert');p.textContent=m;el.classList.add('bad');el.after(p)}});
 /* small popup on the tile that just got a new line */
-function lineAdded(type,amount){
+function tilePop(type,title,text,undo){
   const t=$(`.tile[data-t=${type}]`);t.querySelector('.plus')?.remove();
-  const p=document.createElement('div');p.className='plus';
-  p.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><b>${type==='revenue'?'Revenue':'Expense'} line added</b><span class="n">${inr(amount)}</span>${open===type?'':'<button type="button">View all</button>'}`;
+  const p=document.createElement('div'),short=undo||open===type;p.className='plus'+(undo?' un':'');
+  p.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="${undo?'M8 5L4 9l4 4M4 9h9a6 6 0 010 12h-3':'M5 12.5l4.5 4.5L19 7.5'}"/></svg><b>${title}</b><span class="n">${text}</span>${short?'':'<button type="button">View all</button>'}`;
   p.querySelector('button')?.addEventListener('click',()=>{p.remove();open=type;$('#q').value='';render()});
-  t.append(p);const s=open===type?2500:6000;setTimeout(()=>p.classList.add('bye'),s);setTimeout(()=>p.remove(),s+350);
+  t.append(p);const s=short?2500:6000;setTimeout(()=>p.classList.add('bye'),s);setTimeout(()=>p.remove(),s+350);
 }
 let saving=false;
 async function save(){
@@ -664,7 +683,7 @@ async function save(){
   const newId=()=>'b'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
   const b={id:editing?editing.id:newId(),type,date:$('#fDate').value,party,bill:billNo,amount,disc,days:+days,status:s,paid:s==='full'?pay:s==='part'?pd:0,paidOn:s==='full'?(editing?.status==='full'&&editing.paidOn||today()):''};
   if(editing){
-    const o=editing,show={Type:x=>x.type,'Bill date':x=>fmt(x.date),'Bill number':x=>x.bill,Name:x=>x.party,Amount:x=>inr(x.amount),Discount:x=>inr(x.disc||0),'Days to pay':x=>String(x.days),Payment:x=>ST[x.status],Paid:x=>inr(x.paid)};
+    const o=editing,show={Type:x=>x.type,'Bill date':x=>fmt(x.date),'Bill number':x=>x.bill,Name:x=>x.party,Amount:x=>inr(x.amount),Discount:x=>inr(x.disc||0),'Days to pay':x=>String(x.days),'Due date':x=>fmt(dueOn(x)),Payment:x=>ST[x.status],Paid:x=>inr(x.paid)};
     const ch=Object.entries(show).filter(([,f])=>f(o)!==f(b));
     if(!ch.length){closeForm();return}
     if(!await ask('Save these changes?',`<ul>${ch.map(([k,f])=>`<li><span>${k}</span><span>${esc(f(o))} → <b>${esc(f(b))}</b></span></li>`).join('')}</ul>`,'Yes, save'))return;
@@ -674,7 +693,7 @@ async function save(){
   const out=b.status==='full'?!cleared(b):b.date>to;
   commit(ed?bills.map(x=>x.id===b.id?b:x):[...bills,b],out?'Saved. Bill date is outside the selected dates.':ed?'Changes saved':`${type==='revenue'?'Revenue':'Expense'} line added: ${party}, ${inr(net(b))}`,b.id,
     out?['Show it',()=>{open=type;preset='custom';if(b.date<from)from=b.date;if(b.date>to)to=b.date;render(b.id)}]:null);
-  if(!ed&&!out)lineAdded(type,net(b));
+  if(!ed&&!out)tilePop(type,(type==='revenue'?'Revenue':'Expense')+' line added',inr(net(b)));
   if(!ed&&open===type)setTimeout(()=>document.querySelector(`#list .row[data-id="${b.id}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),720);
 }
 /* ---------- floating menus: date range, single date, payment ---------- */
@@ -696,8 +715,8 @@ function closePop(){if(isOpen())pop.hidePopover()}
 addEventListener('resize',closePop);
 document.addEventListener('scroll',e=>{if(isOpen()&&!pop.contains(e.target))closePop()},true);
 function calHTML(){
-  const {y,m,a,b,max,range}=cal,first=`${y}-${String(m).padStart(2,'0')}-01`,n=new Date(Date.UTC(y,m,0)).getUTCDate(),col=(new Date(num(first)*864e5).getUTCDay()+6)%7+1,t=today();
-  let d='';for(let i=0;i<n;i++){const x=plus(first,i),sel=x===a||x===b;d+=`<button type="button" class="day${sel?' sel':a&&b&&x>a&&x<b?' mid':''}${x===t?' tod':''}" data-d="${x}"${i?'':` style="grid-column-start:${col}"`}${max&&x>max?' disabled':''} aria-label="${fmt(x)}"${sel?' aria-pressed="true"':''}>${i+1}</button>`}
+  const {y,m,a,b,min,max,range}=cal,first=`${y}-${String(m).padStart(2,'0')}-01`,n=new Date(Date.UTC(y,m,0)).getUTCDate(),col=(new Date(num(first)*864e5).getUTCDay()+6)%7+1,t=today();
+  let d='';for(let i=0;i<n;i++){const x=plus(first,i),sel=x===a||x===b;d+=`<button type="button" class="day${sel?' sel':a&&b&&x>a&&x<b?' mid':''}${x===t?' tod':''}" data-d="${x}"${i?'':` style="grid-column-start:${col}"`}${max&&x>max||min&&x<min?' disabled':''} aria-label="${fmt(x)}"${sel?' aria-pressed="true"':''}>${i+1}</button>`}
   const nav=(k,l,p)=>`<button type="button" class="ic" data-nav="${k}" aria-label="${l}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="${p}"/></svg></button>`;
   const c=`<div class="cal"><div class="calh">${nav(-1,'Previous month','M12 5l-5 5 5 5')}<span>${new Date(num(first)*864e5).toLocaleDateString('en-IN',{month:'long',year:'numeric',timeZone:'UTC'})}</span>${nav(1,'Next month','M8 5l5 5-5 5')}</div><div class="days">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')}${d}</div>${range?`<p class="mut hint">${b?'Pick a start date for custom dates':'Now pick the end date'}</p>`:''}</div>`;
   return range?`<div class="rgp"><div class="pre">${Object.keys(PRE).filter(k=>k!=='custom').map(k=>`<button type="button" class="mi${k===preset&&b?' cur':''}" data-p="${k}">${PRE[k]}</button>`).join('')}</div>${c}</div>`:c;
@@ -709,13 +728,15 @@ function statusMenu(a,id){
   openPop(a,()=>`<div role="menu">${Object.keys(ST).map(k=>`<button class="mi${k===b.status?' cur':''}" role="menuitemradio" aria-checked="${k===b.status}" data-s="${k}" data-i="${esc(id)}"><i class="dot ${k}"></i>${ST[k]}</button>`).join('')}</div>`);
 }
 $('#range').addEventListener('click',e=>openCal(e.currentTarget,{range:true,a:from,b:to}));
+$('#fDueB').addEventListener('click',e=>openCal(e.currentTarget,{a:dueNow()||$('#fDate').value,min:$('#fDate').value,max:plus($('#fDate').value,3650),due:true}));
 $('#fDateB').addEventListener('click',e=>openCal(e.currentTarget,{a:$('#fDate').value,max:today()}));
 pop.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.p){setPreset(d.p);closePop();render()}
   else if(d.s){const b=bills.find(x=>x.id===d.i);closePop();if(d.s!==b.status||d.s==='part')setStatus(d.i,d.s)}
   else if(d.nav){const x=new Date(Date.UTC(cal.y,cal.m-1+ +d.nav,1));cal.y=x.getUTCFullYear();cal.m=x.getUTCMonth()+1;recal(`[data-nav="${d.nav}"]`)}
-  else if(d.d&&!cal.range){$('#fDate').value=d.d;closePop();sync();$('#fDateB').focus()}
+  else if(d.d&&cal.due){closePop();setDue(d.d);$('#fDueB').focus()}
+  else if(d.d&&!cal.range){$('#fDate').value=d.d;closePop();if(duePick)setDue(duePick<d.d?d.d:duePick);sync();$('#fDateB').focus()}
   else if(d.d&&cal.b){cal.a=d.d;cal.b=null;recal(`[data-d="${d.d}"]`)}
   else if(d.d){[from,to]=[cal.a,d.d].sort();preset='custom';closePop();render()}
 });
@@ -738,18 +759,19 @@ async function show(){
   const p=location.hash==='#profit';if(p===page)return;
   const first=page===null,me=++turn;page=p;
   if(first||!signedIn)return swap(p);
-  $('#buf').classList.add('on');await wait(260);if(me!==turn)return;
-  swap(p);await wait(540);if(me===turn)$('#buf').classList.remove('on');
+  $('#buf').classList.add('on');await wait(220);if(me!==turn)return;
+  swap(p);await wait(330);if(me===turn)$('#buf').classList.remove('on');
 }
 function go(p){location.hash=p;show()}
 addEventListener('hashchange',show);
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-open],[data-add],[data-go],[data-edit],[data-del],[data-st]');if(!t)return;const d=t.dataset;
-  if(d.open){open=open===d.open?null:d.open;$('#q').value='';render()}
+  const t=e.target.closest('[data-open],[data-add],[data-go],[data-edit],[data-due],[data-del],[data-st]');if(!t)return;const d=t.dataset;
+  if(d.open){$$('.plus').forEach(p=>p.remove());open=open===d.open?null:d.open;$('#q').value='';render()}
   else if(d.st)statusMenu(t,d.st);
   else if(d.add)openForm(d.add);
   else if(d.go)go(d.go);
   else if(d.edit){const b=bills.find(x=>x.id===d.edit);openForm(b.type,b)}
+  else if(d.due){const b=bills.find(x=>x.id===d.due);openForm(b.type,b);$('#fDueB').focus()}
   else if(d.del)remove(d.del);
 });
 document.addEventListener('change',e=>{
@@ -794,7 +816,7 @@ $('#out').addEventListener('click',async()=>{await queue;sessionStorage.removeIt
 async function onAuth(r){
   const now=!!r;role=r;document.body.classList.toggle('out',!now);
   if(!now||!signedIn){open=null;page=false;history.replaceState(null,'',location.pathname+location.search);swap(false)} /* always start on the dashboard */
-  if(now&&!signedIn){signedIn=true;if(L.open)L.close();$('#lf').reset();const me=++turn;$('#buf').classList.add('on');await Promise.all([refresh(),wait(700)]);if(me===turn)$('#buf').classList.remove('on')}
+  if(now&&!signedIn){signedIn=true;if(L.open)L.close();$('#lf').reset();const me=++turn;$('#buf').classList.add('on');await Promise.all([refresh(),wait(500)]);if(me===turn)$('#buf').classList.remove('on')}
   if(!now){signedIn=false;bills=[];open=null;turn++;$('#buf').classList.remove('on');$('#toast').classList.remove('show');$('#lf').reset();render();if(!L.open)L.showModal();$('#lE').focus()}
 }
 /* Supabase can lock up if its own calls are awaited inside this callback, so the work runs just after it */
