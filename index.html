@@ -17,6 +17,7 @@
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 55% at 85% 0%,#d8b06a3d,transparent 70%),radial-gradient(70% 70% at 8% 30%,#1c8592a6,transparent 70%),radial-gradient(70% 60% at 70% 100%,#0f6470b3,transparent 70%),linear-gradient(160deg,#0a3f4a,#052128)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.11;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' fill='none' stroke='%23f3dcae'%3E%3Cpath d='M42 12l6.500 14.300L63.200 20.800 57.700 35.500 72 42l-14.300 6.500 5.500 14.700-14.700-5.500L42 72l-6.500-14.300-14.700 5.500 5.500-14.700L12 42l14.300-6.500-5.500-14.700 14.700 5.500zM42 0v12M42 72v12M0 42h12M72 42h12M0 0l20.800 20.800M84 0L63.200 20.800M0 84l20.800-20.800M84 84L63.200 63.200'/%3E%3C/svg%3E");mask-image:linear-gradient(100deg,transparent 25%,#000)}
 html{background:#062a32}
+@media(min-width:761px){html{scrollbar-gutter:stable}}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}
@@ -24,7 +25,7 @@ button,input,select{font:inherit;color:inherit}
 button,select{cursor:pointer}
 button,input,select{transition:background .2s,border-color .2s,box-shadow .2s,color .2s}
 :focus-visible{outline:3px solid #35a3b3;outline-offset:2px}
-.wrap{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+.wrap{max-width:1400px;margin:auto;padding-inline:max(16px,3vw)}
 .btn{min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
 .btn:hover{background:var(--mist)}
 .btn.pri{background:var(--pea);color:var(--on);border-color:transparent}
@@ -36,24 +37,20 @@ button,input,select{transition:background .2s,border-color .2s,box-shadow .2s,co
 </head>
 <body>
 <style>
-header{position:relative;background:#04222999;border-bottom:1px solid #ffffff1f}
+header{position:sticky;top:0;z-index:4;background:#05262e;border-bottom:1px solid #ffffff1f}
 .top{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center;padding-block:14px}
 .brand{display:flex;gap:12px;align-items:center;color:#fff}
 .brand svg{width:42px;flex:none}
 h1{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
 .brand .mut{color:#c3dde0}
-.rg{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 16px;border-radius:14px;border:1px solid #ffffff3d;background:#ffffff14;color:#fff;text-align:left}
-.rg:hover,.rg[aria-expanded=true]{background:#ffffff29;border-color:#e6cb95}
+.rg{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 16px;border-radius:14px;border:0;background:linear-gradient(150deg,#fbeccb,#e3c180);color:#2b1e06;text-align:left;box-shadow:inset 0 1px 0 #fff8e6}
+.rg:hover,.rg[aria-expanded=true]{background:#fbeccb}
 .rg svg{width:20px;flex:none}
-.rg b{font-weight:600}
-.rg span{color:#d3e5e7;font-size:15px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:max(500px,calc(100svh - 170px));padding-block:28px;transition:min-height .65s cubic-bezier(.3,.8,.2,1)}
-.lead{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s cubic-bezier(.3,.8,.2,1),opacity .35s;color:#fff;text-align:center}
-.lead>div{overflow:hidden}
+.rg span{font-weight:700;font-size:16px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:max(500px,calc(100svh - 170px));padding-block:28px}
+.lead{color:#fff;text-align:center}
 .lead h2{font-size:clamp(32px,4.4vw,50px);line-height:1.1;font-weight:700;padding-top:4px}
 .lead p{color:#cfe3e5;padding:8px 0 36px}
-.exp .hero{min-height:300px}
-.exp .lead{grid-template-rows:0fr;opacity:0}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .tile{display:flex;flex-direction:column;border-radius:24px;color:var(--ink);background:linear-gradient(160deg,light-dark(#ffffff,#1d474f),light-dark(#e4efee,#0d2f36));box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff33),0 2px 4px #02141933,0 24px 50px -12px #02141999;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .tile:hover{transform:translateY(-4px)}
@@ -78,13 +75,29 @@ h1{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
 .profit .mtr{background:#2b1e0629}.profit .mtr i{background:#3d2b09}
 .profit .add{background:linear-gradient(180deg,#4a3711,#2b1e06)}
 .profit .add:hover{background:#5b4416}
+/* a list is open: tiles stack on the left, the list fills the rest and scrolls inside itself */
+.exp{height:100svh;display:flex;flex-direction:column}
+.exp header{flex:none}
+.exp main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
+.exp #home{flex:1;min-height:0;display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:20px;padding-top:20px}
+.exp .hero{display:block;min-height:0;padding:0}
+.exp .lead{display:none}
+.exp .tiles{height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:14px}
+.exp footer{flex:none;padding:10px 0}
+.hit,.add,.big,.nm i{transition:padding .5s,margin .5s,font-size .5s,min-height .5s,width .5s,height .5s,background .2s}
+.v .hit{padding:14px 16px 4px;min-height:0;display:flex;flex-direction:column;justify-content:flex-start}
+.v .big{font-size:27px;margin:6px 0}
+.v .nm i{width:32px;height:32px;border-radius:10px}
+.v .add{min-height:42px;margin:4px 12px 12px;font-size:15px}
+@media(max-height:740px){.v .mtr{display:none}.v .hit{padding-top:10px}.v .big{margin:2px 0;font-size:24px}.v .add{min-height:40px;margin-bottom:10px}.exp #home{padding-top:14px}.exp .tiles{gap:10px}}
+@media(max-height:600px){.exp .hero:not(.moving){overflow-y:auto;padding:4px}.exp .tiles{grid-template-rows:repeat(3,auto);height:auto}}
 @media(max-width:760px){.tiles{grid-template-columns:1fr 1fr;gap:14px}.profit{grid-column:1/-1}.hit{padding:18px 16px 8px}.add{margin:8px 12px 12px;font-size:15px}.hero{min-height:0}.lead p{padding-bottom:22px}}
 @media(max-width:480px){.tiles{grid-template-columns:1fr}.big{font-size:31px;margin:10px 0}.rg{width:100%}.rg .cv{margin-left:auto}}
 </style>
 <header><div class="wrap top">
   <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbeccb"/><stop offset="1" stop-color="#c99f55"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#br)"/><path d="M24 7l4.300 12.700L41 24l-12.700 4.300L24 41l-4.300-12.700L7 24l12.700-4.300z" fill="#0b3f4a"/></svg>
   <div><h1>Tara Industries</h1><p class="mut" id="today"></p></div></div>
-  <button class="rg" id="range" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.700"><rect x="3" y="4.500" width="14" height="12.500" rx="3"/><path d="M3 8.500h14M7 2.500v4M13 2.500v4"/></svg><div><b id="rgN"></b> <span class="n" id="rgD"></span></div><svg class="cv" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l5 5 5-5"/></svg></button>
+  <button class="rg" id="range" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.700"><rect x="3" y="4.500" width="14" height="12.500" rx="3"/><path d="M3 8.500h14M7 2.500v4M13 2.500v4"/></svg><span class="n" id="rgD"></span><svg class="cv" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l5 5 5-5"/></svg></button>
 </div></header>
 
 <main class="wrap">
@@ -98,9 +111,15 @@ h1{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
   </div></section>
 
 <style>
-#panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
-#panel.open{grid-template-rows:1fr;opacity:1}
-.sheet{background:var(--bg);border-radius:24px;padding:0 22px 22px;margin-bottom:12px}
+#panel{display:none}
+.exp #panel{display:block;min-height:0}
+.exp #panel>div{height:100%}
+.exp #panel .sheet{height:100%;margin:0;padding-bottom:8px;display:flex;flex-direction:column}
+.exp #panel .head{flex:none;padding-top:20px}
+.exp #list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-right:-14px;padding-right:14px;scrollbar-width:thin;scrollbar-color:var(--mut) transparent}
+.exp #list .row.h{position:sticky;top:0;z-index:3;background:var(--bg)}
+.find{display:flex;gap:6px;align-items:center}
+.sheet{container-type:inline-size;background:var(--bg);border-radius:24px;padding:0 22px 22px;margin-bottom:12px}
 #panel>div{overflow:hidden;border-radius:24px}
 @media(max-width:480px){.sheet{padding:0 12px 12px;margin-inline:-6px}}
 .head{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding:26px 0 14px}
@@ -137,11 +156,12 @@ h2{font-size:24px;letter-spacing:-.02em;line-height:1.2}
 .sec{display:flex;justify-content:space-between;gap:10px;padding:26px 14px 8px;font-weight:700}
 .empty{padding:36px 16px;text-align:center;color:var(--mut);background:var(--mist);border-radius:16px}
 .lb{display:none;color:var(--mut);font-size:13px}
-@media(max-width:1060px){.row.h{display:none}.lb{display:block}.row{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px;padding:16px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--card)}.row>*{grid-column:span 2}.row>.who{grid-column:span 4}.row>.r{text-align:left}.row>.sw{grid-column:span 4}.acts{align-self:end}.sec{padding-inline:2px}}
-@media(max-width:430px){.head .field{width:100%}.row{padding:14px;gap:10px 8px;font-size:15px}.row>.due{grid-column:span 3;order:-1}.row>.who{grid-column:span 6;order:-2}.row>.dt{grid-column:span 3;order:-1}.row>.r{grid-column:span 3}}
+@container(max-width:960px){.row{grid-template-columns:118px minmax(0,1.5fr) 104px 104px 104px 156px 88px;gap:8px;padding-inline:10px}.st{padding:0 10px;gap:7px}}
+@container(max-width:820px){.row.h{display:none}.lb{display:block}.row{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px;padding:16px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--card)}.row>*{grid-column:span 2}.row>.who{grid-column:span 4}.row>.r{text-align:left}.row>.sw{grid-column:span 4}.acts{align-self:end}.sec{padding-inline:2px}}
+@container(max-width:430px){.find{width:100%}.head .field{width:100%}.row{padding:14px;gap:10px 8px;font-size:15px}.row>.due{grid-column:span 3;order:-1}.row>.who{grid-column:span 6;order:-2}.row>.dt{grid-column:span 3;order:-1}.row>.r{grid-column:span 3}}
 </style>
   <section id="panel" aria-live="off"><div><div class="sheet">
-    <div class="head"><div><h2 id="pt"></h2><p class="mut" id="ps"></p></div><input class="field" id="q" type="search" aria-label="Search bills"></div>
+    <div class="head"><div><h2 id="pt"></h2><p class="mut" id="ps"></p></div><div class="find"><input class="field" id="q" type="search" aria-label="Search bills"><button class="ic" id="pX" aria-label="Close list" title="Close list"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div></div>
     <div id="list"></div>
   </div></div></section>
 </div>
@@ -158,7 +178,7 @@ h2{font-size:24px;letter-spacing:-.02em;line-height:1.2}
 .seg input:checked+span{background:var(--pea);color:var(--on)}
 .seg input:focus-visible+span{outline:3px solid #35a3b3;outline-offset:1px}
 .pl .row{grid-template-columns:132px minmax(0,1.500fr) 118px 112px 130px 140px}
-@media(max-width:1060px){.pl .row{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@container(max-width:820px){.pl .row{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:560px){.sum{grid-template-columns:1fr;gap:10px}.sum div+div{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}}
 footer .mut{color:#cfe3e5}
 footer .btn{background:#ffffff14;border-color:#ffffff3d;color:#fff}
@@ -226,10 +246,14 @@ html:has(dialog[open]){overflow:hidden}
 .mbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 14px 90px}
 #mob .sheet{padding:0;margin:0;border-radius:0}
 #mob .head{padding:14px 0;gap:10px}
-#mob .head h2{display:none}
+#mob .head h2,#mob #pX{display:none}
+#mob .find{width:100%}
 #mob .head .field{width:100%}
 #login::backdrop{background:#04222999;backdrop-filter:blur(6px)}
 #login form{grid-template-columns:1fr}
+.tl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;width:100%;min-height:52px;padding:8px 14px;border:1px dashed var(--mut);border-radius:12px;background:var(--mist);text-align:left}
+.tl:hover{border-color:var(--pea);border-style:solid}
+.tl b{font-weight:600}
 .msg{color:var(--red);font-size:14px;min-height:1.4em}
 #sync{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#072e37;color:#fff;border-radius:12px;padding:8px 16px;font-size:14px;z-index:6}
 fieldset{border:0;margin:0;padding:0}
@@ -241,12 +265,13 @@ legend{padding:0}
 #toast button{border:0;background:#ffffff26;color:#fff;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600}
 @media(max-width:430px){form .seg label{min-width:0;flex:1}form .pick{padding:0 10px}form{padding:18px;gap:13px}form .seg span{padding:0 4px;font-size:14px}.ft .btn{flex:1;padding:0 10px}}
 </style>
-<dialog id="login" aria-labelledby="lT"><form id="lf" novalidate>
+<dialog id="login" aria-labelledby="lT"><form id="lf" autocomplete="off" novalidate>
   <h2 id="lT">Sign in to Tara Industries</h2>
-  <div><label class="l" for="lE">Email</label><input class="field" id="lE" type="email" autocomplete="username"></div>
-  <div><label class="l" for="lP">Password</label><input class="field" id="lP" type="password" autocomplete="current-password"></div>
+  <div><label class="l" for="lE">Email</label><input class="field" id="lE" type="email" autocomplete="off"></div>
+  <div><label class="l" for="lP">Password</label><input class="field" id="lP" type="password" autocomplete="new-password"></div>
   <p class="msg" id="lM" role="alert"></p>
   <button class="btn pri" id="lB">Sign in</button>
+  <button type="button" class="tl" id="tB"><b id="tE"></b><span class="mut">Click to use the test login</span></button>
 </form></dialog>
 <div id="sync" hidden>Loading bills…</div>
 <dialog id="mob" aria-labelledby="mT"><div class="mbar"><b id="mT"></b><button class="btn pri" id="mAdd"></button><button class="ic" id="mX" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div><div class="mbody"></div></dialog>
@@ -269,8 +294,14 @@ legend{padding:0}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 /* ===== LOGIN: type your password between the quotes below ===== */
-const LOGIN_EMAIL='admin@tara.com';
-const LOGIN_PASSWORD='admin123';
+const LOGIN_PASSWORD='CHANGE-THIS-PASSWORD';
+/* The admin email is kept only as a SHA-256 code, so it cannot be read here. */
+const LOGIN_EMAIL_CODE='118d23e642dbd6c5c96da198b1a5675c3ad9296426d1da8fca6ba81512d62232';
+/* Test login, shown on the sign-in screen for anyone to try. Its bills stay in that
+   person's browser, apart from the real ones, up to TEST_LIMIT bills. */
+const TEST_EMAIL='test@tara.com';
+const TEST_PASSWORD='test1234';
+const TEST_LIMIT=20;
 /* This check runs in the browser, so anyone who can open this file can read the password.
    Use one that you use nowhere else.
 
@@ -322,8 +353,8 @@ const LIVE=!!SUPABASE_URL&&!!SUPABASE_ANON_KEY&&!/YOUR-/.test(SUPABASE_URL+SUPAB
 const db=LIVE?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const toRow=b=>({id:b.id,type:b.type,bill_date:b.date,party:b.party,bill_no:b.bill,amount:b.amount,days:b.days,status:b.status,paid:b.paid,paid_on:b.paidOn||null});
 const fromRow=r=>({id:r.id,type:r.type,date:r.bill_date,party:r.party,bill:r.bill_no,amount:+r.amount,days:+r.days,status:r.status,paid:+r.paid,paidOn:r.paid_on||''});
-const KEY='tara-bills';
-const localStore={
+let role=''; /* '' signed out, 'admin' or 'test' */
+const localStore=KEY=>({
   async load(){return JSON.parse(localStorage.getItem(KEY)||'[]')},
   /* applies only what changed, so two open tabs do not wipe each other's bills */
   async sync(old,next){
@@ -332,8 +363,8 @@ const localStore={
     old.forEach(b=>{if(!keep.has(b.id))now.delete(b.id)});
     localStorage.setItem(KEY,JSON.stringify([...now.values()]));
   }
-};
-const store=!LIVE?localStore:{
+});
+const testStore=localStore('tara-test-bills'),mainStore=!LIVE?localStore('tara-bills'):{
   /* Supabase returns at most 1000 rows per request, so read in pages */
   async load(){
     const all=[];
@@ -348,6 +379,8 @@ const store=!LIVE?localStore:{
     if(gone.length){const{error}=await db.from('bills').delete().in('id',gone);if(error)throw error}
   }
 };
+const store=()=>role==='test'?testStore:mainStore;
+const full=()=>role==='test'&&bills.length>=TEST_LIMIT;
 let bills=[],open=null,from,to,preset='month',editing=null,day=today();
 /* ---------- rules ---------- */
 const dueOn=b=>plus(b.date,b.days), left=b=>num(dueOn(b))-num(today());
@@ -368,19 +401,41 @@ function setPreset(p){
   if(p==='fy'){from=(m>=4?y:y-1)+'-04-01';to=t}
 }
 /* ---------- phones: the list opens as a pop-up instead of below the tiles ---------- */
-const phone=matchMedia('(max-width:640px)'),mob=$('#mob'),sheet=$('#panel .sheet'),desk=sheet.parentElement;
+const phone=matchMedia('(max-width:760px),(max-height:480px)'),mob=$('#mob'),sheet=$('#panel .sheet'),desk=sheet.parentElement;
 function shell(){
   const m=phone.matches,host=m?$('#mob .mbody'):desk;if(sheet.parentElement!==host)host.append(sheet);
   if(open){$('#mT').textContent=open==='revenue'?'Revenue':'Expenses';$('#mAdd').textContent='Add '+open;$('#mAdd').dataset.add=open}
   if(open&&m){mob.classList.remove('out');if(!mob.open){mob.showModal();$('#mob .mbody').scrollTop=0}}
   else if(mob.open){mob.classList.add('out');setTimeout(()=>{if(mob.classList.contains('out')){mob.classList.remove('out');mob.close()}},190)}
-  document.body.classList.toggle('exp',!!open&&!m);$('#panel').classList.toggle('open',!!open&&!m);$('#panel').inert=!open||m;
+  arrange(!!open&&!m&&!$('#home').hidden);
+}
+/* tiles travel one after another between the row and the left column */
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const GAP=450; /* milliseconds between one tile and the next */
+let moves=[];
+function arrange(on){
+  const B=document.body,P=$('#panel');P.inert=!on;
+  if(B.classList.contains('exp')===on)return;
+  const T=$$('.tile'),was=T.map(t=>t.getBoundingClientRect()),hero=$('.hero');
+  moves.forEach(x=>x.cancel?x.cancel():clearTimeout(x));moves=[];
+  B.classList.toggle('exp',on);
+  if(calm()||!was[0].width||$('#home').hidden){T.forEach(t=>t.classList.toggle('v',on));hero.classList.remove('moving');return}
+  hero.classList.add('moving');scrollTo(0,0);
+  const gap=on?GAP:120,ease='cubic-bezier(.3,.8,.2,1)',now=T.map(t=>t.getBoundingClientRect());
+  T.forEach((t,i)=>{
+    const a=was[i],b=now[i];
+    moves.push(setTimeout(()=>t.classList.toggle('v',on),i*gap));
+    moves.push(t.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`,width:a.width+'px',height:a.height+'px'},{transform:'none',width:b.width+'px',height:b.height+'px'}],{duration:650,delay:i*gap,easing:ease,fill:'backwards'}));
+  });
+  moves.push(setTimeout(()=>hero.classList.remove('moving'),2*gap+660));
+  if(on)moves.push(P.animate([{opacity:0,transform:'translateX(40px)'},{opacity:1,transform:'none'}],{duration:500,delay:2*gap+250,easing:ease,fill:'backwards'}));
+  else moves.push($('.lead').animate([{opacity:0},{opacity:1}],{duration:500,delay:300,fill:'backwards'}));
 }
 const shut=()=>{open=null;$('#q').value='';render()};
 mob.addEventListener('cancel',e=>{e.preventDefault();shut()});
 mob.addEventListener('close',()=>document.body.append($('#toast')));
 mob.addEventListener('click',e=>{if(e.target===mob)shut()});
-$('#mX').addEventListener('click',shut);
+$('#mX').addEventListener('click',shut);$('#pX').addEventListener('click',shut);
 phone.addEventListener('change',()=>render());
 /* ---------- drawing ---------- */
 const I={edit:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16l1-4 8-8 3 3-8 8zM11 6l3 3"/></svg>',del:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h12M8 6V4h4v2M6 6l.7 10h6.600L14 6M8.500 9v4M11.500 9v4"/></svg>'};
@@ -402,18 +457,22 @@ function row(b){
 }
 function render(fresh){
   $('#today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const span=fmt(from)+' to '+fmt(to);$('#rgN').textContent=PRE[preset];$('#rgD').textContent=span;$('#hT').textContent=(preset==='custom'?'Selected dates':PRE[preset])+' at a glance';$('#hD').textContent=span;
+  const span=fmt(from)+' to '+fmt(to);$('#rgD').textContent=span;$('#range').setAttribute('aria-label','Change dates: '+span);
+  $('#who').textContent=role==='test'?`Test login: ${bills.length} of ${TEST_LIMIT} bills used`:role?'Signed in as admin':'';$('#hT').textContent=(preset==='custom'?'Selected dates':PRE[preset])+' at a glance';$('#hD').textContent=span;
   const R=bills.filter(b=>b.type==='revenue'&&inR(b)),E=bills.filter(b=>b.type==='expense'&&inR(b)),r=sum(R,'amount'),x=sum(E,'amount');
   $('#vR').textContent=inr(r);$('#vE').textContent=inr(x);$('#vP').textContent=inr(r-x);$('#pL').textContent=r-x<0?'Loss':'Profit';
   const rp=sum(R,'paid'),xp=sum(E,'paid'),pc=(a,b)=>b>0?Math.round(Math.max(0,Math.min(1,a/b))*100):0;
   $('#sR').textContent=`${cnt(R.length)}, ${inr(rp)} received`;$('#sE').textContent=`${cnt(E.length)}, ${inr(xp)} paid`;$('#sP').textContent=r>0?Math.round((r-x)/r*100)+'% of revenue':'Revenue minus expenses';
   $('#mR').style.width=pc(rp,r)+'%';$('#mE').style.width=pc(xp,x)+'%';$('#mP').style.width=pc(r-x,r)+'%';
   $$('.tile[data-t]').forEach(t=>{const on=t.dataset.t===open;t.classList.toggle('on',on);t.querySelector('.hit').setAttribute('aria-expanded',on)});
+  const wide=document.body.classList.contains('exp'),enter=open&&open!==drawn;drawn=open;
   shell();
-  if(open)drawList(fresh);
+  if(open)drawList(fresh,enter?(!wide&&document.body.classList.contains('exp')?2*GAP+400:80):null);
   drawProfit();
 }
-function drawList(fresh){
+let drawn=null; /* which list is on screen, so its rows arrive one by one only when it opens */
+function drawList(fresh,enter=null){
+  const keep=$('#list').scrollTop;
   const was={};$$('#list .row[data-id]').forEach(el=>was[el.dataset.id]=el.getBoundingClientRect().top);
   const rev=open==='revenue',q=$('#q').value.trim().toLowerCase();
   const mine=bills.filter(b=>b.type===open&&(!q||(b.party+' '+b.bill).toLowerCase().includes(q)));
@@ -425,7 +484,9 @@ function drawList(fresh){
   const h=`<div class="row h"><span>Due in</span><span>${rev?'Customer':'Vendor'}</span><span>Bill date</span><span class="r">Amount</span><span class="r">Paid</span><span>Payment</span><span></span></div>`;
   $('#list').innerHTML=!due.length&&!done.length?`<p class="empty">${q?'No bills match your search.':'No bills in these dates yet. Use the add button above to enter the first one.'}</p>`:
     h+(due.length?due.map(row).join(''):'<p class="empty">Nothing pending. Every bill here is fully paid.</p>')+(done.length?`<div class="sec"><span>Fully paid</span><span class="n">${inr(sum(done,'amount'))}</span></div>`+done.map(row).join(''):'');
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  $('#list').scrollTop=enter===null?keep:0;
+  if(calm())return;
+  if(enter!==null){$$('#list .row[data-id]').slice(0,14).forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:350,delay:enter+i*90,easing:'ease-out',fill:'backwards'}));if(!fresh)return}
   $$('#list .row[data-id]').forEach(el=>{
     const id=el.dataset.id;
     const ease='cubic-bezier(.25,.8,.2,1)';
@@ -450,8 +511,8 @@ function toast(msg,label,fn){
 /* screen updates at once; if the database refuses, the true data is reloaded */
 let queue=Promise.resolve();
 const why=e=>e?.code==='23505'?'that bill number is already saved':e?.code==='23514'?'a value was not allowed':e?.code==='42501'?'this login is not allowed to change bills':(e?.message||'check your connection');
-function push(old,next){queue=queue.then(()=>store.sync(old,next)).catch(e=>{toast('Not saved: '+why(e),'Reload',refresh);return load()})}
-async function load(){try{bills=await store.load();if(!$('#dlg').open&&!isOpen())render()}catch(e){toast('Could not load bills: '+why(e),'Retry',refresh)}}
+function push(old,next){const st=store();queue=queue.then(()=>st.sync(old,next)).catch(e=>{toast('Not saved: '+why(e),'Reload',refresh);return load()})}
+async function load(){const who=role;try{const got=await store().load();if(who!==role)return;bills=got;if(!$('#dlg').open&&!isOpen())render()}catch(e){toast('Could not load bills: '+why(e),'Retry',refresh)}}
 /* waits for pending saves first, so a reload never shows older data than the screen */
 const refresh=()=>queue.then(load);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -478,6 +539,7 @@ function setStatus(id,s){
 /* ---------- pop-up ---------- */
 const F=$('#f'),val=n=>F.querySelector(`[name=${n}]:checked`).value,pick=(n,v)=>F.querySelector(`[name=${n}][value=${v}]`).checked=true;
 function openForm(type,b,status){
+  if(!b&&full()){toast(`The test login can hold ${TEST_LIMIT} bills. Delete one to add another.`);return}
   editing=b||null;F.reset();errs({});
   pick('type',type);pick('status',status||(b?b.status:'none'));$('#kinds').hidden=!!b;
   $('#fDate').value=b?b.date:today();$('#fDays').value=b?b.days:15;
@@ -509,6 +571,13 @@ F.addEventListener('submit',e=>e.preventDefault());
 F.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();save()}});
 $('#save').addEventListener('click',()=>save());
 $('#sug').addEventListener('click',e=>{const n=e.target.dataset.n;if(n){$('#fParty').value=n;$('#fParty').dispatchEvent(new Event('input',{bubbles:true}));$('#fAmt').focus()}});
+/* a bill number may be used only once, across all revenue and expense bills */
+function sameBill(no){
+  const k=x=>x.replace(/\s+/g,'').toLowerCase();if(!no||editing&&k(editing.bill)===k(no))return '';
+  const x=bills.find(x=>x.id!==editing?.id&&k(x.bill)===k(no));
+  return x?`Bill number ${x.bill} is already used for ${x.party} (${x.type})`:'';
+}
+$('#fBill').addEventListener('change',()=>{const el=$('#fBill'),m=sameBill(el.value.trim());if(m&&!el.classList.contains('bad')){const p=document.createElement('p');p.className='err';p.setAttribute('role','alert');p.textContent=m;el.classList.add('bad');el.after(p)}});
 let saving=false;
 function save(){
   if(saving)return;
@@ -519,8 +588,9 @@ function save(){
   if(days===''||!Number.isInteger(+days)||+days<0||+days>3650)E.fDays='Enter whole days, 0 or more';
   if(s==='part'&&!(pd>0))E.fPaid='Enter the amount paid';
   else if(s==='part'&&pd>=amount)E.fPaid='Must be less than the bill amount. If all is paid, choose Fully paid.';
-  const party=$('#fParty').value.trim(),billNo=$('#fBill').value.trim(),lc=x=>x.toLowerCase();
-  if(!E.fBill&&bills.some(x=>x.id!==editing?.id&&x.type===type&&lc(x.party)===lc(party)&&lc(x.bill)===lc(billNo)))E.fBill='This bill number is already saved for '+party;
+  const party=$('#fParty').value.trim(),billNo=$('#fBill').value.trim(),clash=sameBill(billNo);
+  if(!E.fBill&&clash)E.fBill=clash;
+  if(!editing&&full())E.fBill=`The test login can hold ${TEST_LIMIT} bills`;
   errs(E);if(Object.keys(E).length)return;
   saving=true;setTimeout(()=>saving=false,400);
   const newId=()=>'b'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
@@ -587,7 +657,7 @@ $('#dlg').addEventListener('pointerdown',e=>downOut=e.target===$('#dlg')&&!isOpe
 $('#dlg').addEventListener('click',e=>{if((downOut&&e.target===$('#dlg'))||e.target.closest('[data-close]'))closeForm()});
 /* ---------- pages and clicks ---------- */
 function show(){
-  const p=location.hash==='#profit';$('#home').hidden=p;$('#profit').hidden=!p;scrollTo(0,0);
+  const p=location.hash==='#profit';$('#home').hidden=p;$('#profit').hidden=!p;scrollTo(0,0);shell();
   $(p?'#profit':'#home').animate?.([{opacity:0},{opacity:1}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:300});
 }
 function go(p){location.hash=p;show()}
@@ -611,17 +681,27 @@ const L=$('#login');L.addEventListener('cancel',e=>e.preventDefault());
 L.addEventListener('close',()=>{if(!signedIn)L.showModal()}); /* pressing Esc twice must not skip the login */
 /* static login: remembered until this tab is closed */
 const SKEY='tara-signed-in';
-const checkLogin=(em,pw)=>{
+const code=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function checkLogin(em,pw){
+  if(!window.crypto?.subtle)return 'Open this page with an https:// address to sign in.';
+  if(await code(em.toLowerCase())!==LOGIN_EMAIL_CODE)return 'Wrong email or password';
   if(!LOGIN_PASSWORD||/^CHANGE-THIS/.test(LOGIN_PASSWORD))return 'Password is not set yet. Set LOGIN_PASSWORD in the file.';
-  return em.toLowerCase()===LOGIN_EMAIL.toLowerCase()&&pw===LOGIN_PASSWORD?'':'Wrong email or password';
-};
+  return pw===LOGIN_PASSWORD?'':'Wrong email or password';
+}
+const enterAs=r=>{sessionStorage.setItem(SKEY,r);onAuth(r)};
+$('#tE').textContent=TEST_EMAIL;
+$('#tB').addEventListener('click',()=>{$('#lE').value=TEST_EMAIL;$('#lP').value=TEST_PASSWORD;$('#lM').textContent='';$('#lB').focus()});
 $('#lf').addEventListener('submit',e=>e.preventDefault());
 $('#lB').addEventListener('click',async()=>{
   const em=$('#lE').value.trim(),pw=$('#lP').value;$('#lM').textContent='';
   if(!em||!pw){$('#lM').textContent='Enter your email and password';return}
+  if(em.toLowerCase()===TEST_EMAIL){
+    if(pw!==TEST_PASSWORD){$('#lM').textContent='Wrong email or password';return}
+    return enterAs('test');
+  }
   if(!LIVE){
-    const bad=checkLogin(em,pw);if(bad){$('#lM').textContent=bad;return}
-    $('#lP').value='';sessionStorage.setItem(SKEY,'1');onAuth(LOGIN_EMAIL);return;
+    const bad=await checkLogin(em,pw);if(bad){$('#lM').textContent=bad;return}
+    return enterAs('admin');
   }
   $('#lB').disabled=true;$('#lB').textContent='Signing in…';
   const{error}=await db.auth.signInWithPassword({email:em,password:pw});
@@ -629,20 +709,21 @@ $('#lB').addEventListener('click',async()=>{
   if(error){$('#lM').textContent=error.message==='Invalid login credentials'?'Wrong email or password':error.message;return}
   $('#lP').value='';
 });
-$('#out').addEventListener('click',async()=>{await queue;if(LIVE)db.auth.signOut();else{sessionStorage.removeItem(SKEY);onAuth('')}}); /* finish saving first */
+$('#out').addEventListener('click',async()=>{await queue;sessionStorage.removeItem(SKEY);if(LIVE&&role==='admin')db.auth.signOut();else onAuth('')}); /* finish saving first */
 let signedIn=false;
-async function onAuth(email){
-  const now=!!email;$('#who').textContent=now?'Signed in as '+email:'';
-  if(now&&!signedIn){signedIn=true;if(L.open)L.close();$('#sync').hidden=false;await refresh();$('#sync').hidden=true}
-  if(!now){signedIn=false;bills=[];render();if(!L.open){$('#lE').value||=LOGIN_EMAIL;L.showModal();$('#lP').focus()}}
+async function onAuth(r){
+  const now=!!r;role=r;
+  if(now&&!signedIn){signedIn=true;if(L.open)L.close();$('#lf').reset();$('#sync').hidden=false;await refresh();$('#sync').hidden=true}
+  if(!now){signedIn=false;bills=[];open=null;$('#toast').classList.remove('show');$('#lf').reset();render();if(!L.open)L.showModal();$('#lE').focus()}
 }
 /* Supabase can lock up if its own calls are awaited inside this callback, so the work runs just after it */
-if(LIVE)db.auth.onAuthStateChange((ev,session)=>setTimeout(()=>onAuth(session?.user.email||''),0));
+if(LIVE)db.auth.onAuthStateChange((ev,session)=>setTimeout(()=>{if(role!=='test')onAuth(session?'admin':'')},0));
 /* due days move on their own when the date changes */
 function tick(){if(day!==today()){day=today();if(preset!=='custom')setPreset(preset);if(!$('#dlg').open&&!isOpen())render()}}
 setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{tick();if(!document.hidden&&signedIn)refresh()}); /* picks up other staff's changes */
 setPreset('month');render();show();
-if(!LIVE)onAuth(sessionStorage.getItem(SKEY)?LOGIN_EMAIL:'');
+const saved=sessionStorage.getItem(SKEY);
+if(saved==='test')onAuth('test');else if(!LIVE)onAuth(saved==='admin'?'admin':'');
 }
 </script>
 </body>
