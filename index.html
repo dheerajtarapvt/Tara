@@ -270,7 +270,7 @@ legend{padding:0}
 <script>
 /* ===== LOGIN: type your password between the quotes below ===== */
 const LOGIN_EMAIL='admin@tara.com';
-const LOGIN_PASSWORD='admin123';
+const LOGIN_PASSWORD='CHANGE-THIS-PASSWORD';
 /* This check runs in the browser, so anyone who can open this file can read the password.
    Use one that you use nowhere else.
 
@@ -612,7 +612,7 @@ L.addEventListener('close',()=>{if(!signedIn)L.showModal()}); /* pressing Esc tw
 /* static login: remembered until this tab is closed */
 const SKEY='tara-signed-in';
 const checkLogin=(em,pw)=>{
-  if(!LOGIN_PASSWORD||LOGIN_PASSWORD==='admin123')return 'Password is not set yet. Set LOGIN_PASSWORD in the file.';
+  if(!LOGIN_PASSWORD||/^CHANGE-THIS/.test(LOGIN_PASSWORD))return 'Password is not set yet. Set LOGIN_PASSWORD in the file.';
   return em.toLowerCase()===LOGIN_EMAIL.toLowerCase()&&pw===LOGIN_PASSWORD?'':'Wrong email or password';
 };
 $('#lf').addEventListener('submit',e=>e.preventDefault());
