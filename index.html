@@ -188,6 +188,10 @@ h2{font-size:24px;letter-spacing:-.02em;line-height:1.2}
 @container(max-width:820px){.pl .row{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:560px){.sum{grid-template-columns:1fr;gap:10px}.sum div+div{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}}
 footer .mut{color:#d3d8ea}
+footer>#who,footer>.btn{flex:none}
+.by b{color:#e8bda8;font-weight:600}
+@media(min-width:761px){main>footer{display:grid;grid-template-columns:1fr auto 1fr}footer>.btn{justify-self:end}}
+@media(max-width:760px){.by{order:3;width:100%;text-align:center}}
 footer .btn{background:#ffffff14;border-color:#ffffff3d;color:#fff}
 footer .btn:hover{background:#ffffff29}
 footer{padding:8px 0 20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
@@ -199,7 +203,7 @@ footer{padding:8px 0 20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:s
   <div class="sheet"><div class="head"><div><h2>Profit details</h2><p class="mut" id="pd"></p></div><div class="seg" role="radiogroup" aria-label="Show"><label><input type="radio" name="pf" value="all" checked><span>All</span></label><label><input type="radio" name="pf" value="revenue"><span>Revenue</span></label><label><input type="radio" name="pf" value="expense"><span>Expenses</span></label></div></div>
   <div id="plist" class="pl"></div></div>
 </div>
-<footer><span class="mut" id="who"></span><button class="btn" id="out">Sign out</button></footer>
+<footer><span class="mut" id="who"></span><span class="mut by">Crafted by <b>Zetaacraft</b></span><button class="btn" id="out">Sign out</button></footer>
 </main>
 
 <style>
