@@ -46,7 +46,7 @@ h1{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
 .rg:hover,.rg[aria-expanded=true]{background:#eaf2ff}
 .rg svg{width:20px;flex:none}
 .rg span{font-weight:700;font-size:16px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:max(500px,calc(100svh - 170px));padding-block:28px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:440px;padding-block:28px}
 .lead{color:light-dark(#0c2a5c,#fff);text-align:center}
 .lead h2{font-size:clamp(32px,4.4vw,50px);line-height:1.1;font-weight:700;padding-top:4px}
 .lead p{color:light-dark(#3b5480,#cfdcf0);padding:8px 0 36px}
@@ -202,7 +202,7 @@ button.due:hover{box-shadow:0 0 0 2px currentColor}button.due:hover>svg{opacity:
 .seg span{display:grid;place-items:center;min-height:44px;padding:0 12px;border-radius:9px;font-weight:600;font-size:15px;line-height:1.2;transition:background .25s,box-shadow .25s}
 .seg input:checked+span{background:var(--main);color:var(--on)}
 .seg input:focus-visible+span{outline:3px solid #4d8df0;outline-offset:1px}
-.pl .row{grid-template-columns:132px minmax(0,1.5fr) 118px 124px 124px 116px 130px}
+.pl .row{grid-template-columns:148px minmax(0,1.5fr) 118px 124px 124px 116px 130px}
 @container(max-width:860px){.pl .row{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:560px){.sum{grid-template-columns:1fr;gap:10px}.sum div+div{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}}
 footer .mut{color:light-dark(#304a77,#cfdcf0)}
@@ -210,14 +210,18 @@ footer .mut{color:light-dark(#304a77,#cfdcf0)}
 
 footer .btn{background:light-dark(#ffffffb3,#ffffff1f);border-color:light-dark(#9db9e3,#ffffff3d);color:light-dark(#0c2a5c,#fff)}
 footer .btn:hover{background:light-dark(#fff,#ffffff33)}
-body{display:flex;flex-direction:column;min-height:100svh}
-main{flex:1;width:100%;display:flex;flex-direction:column}
+body{display:flex;flex-direction:column;height:100dvh;min-height:0}
+header{flex:none}
+main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
+#home,#profit{flex:1;min-height:0;--p:max(16px,3vw);margin-inline:calc(-1*var(--p));padding-inline:var(--p)}
+body:not(.exp) #home,#profit{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:light-dark(#7f9cc7,#4f6da3) transparent;mask-image:linear-gradient(#000 calc(100% - 16px),transparent)}
+body:not(.exp) #home{display:flex;flex-direction:column}
+.hero{flex:1 0 auto}
 .back,#profit .sheet{margin-bottom:20px}
-footer{position:sticky;bottom:0;z-index:3;margin-top:auto;padding:8px 0;display:grid;grid-template-columns:1fr auto 1fr;gap:0 12px;align-items:center;--fb:light-dark(#eaf2fe,#122a54);background:var(--fb);box-shadow:0 0 0 100vmax var(--fb),0 -1px 0 100vmax #0000;clip-path:inset(0 -100vmax)}
-footer::before{content:"";position:absolute;inset:0 -100vmax auto;height:1px;background:light-dark(#b5cbea,#ffffff26)}
+footer{flex:none;padding:8px 0;display:grid;grid-template-columns:1fr auto 1fr;gap:0 12px;align-items:center}
 footer>.btn{justify-self:end}
 #mob footer{flex:none;padding:8px 16px}
-.out footer{--fb:transparent}.out .by{visibility:visible}
+.out .by{visibility:visible}
 @media(max-width:760px){footer{grid-template-columns:1fr auto}.by{grid-row:2;grid-column:1;font-size:13px}footer>.btn{grid-row:1/3;grid-column:2}.out .by{grid-column:1/-1;text-align:center}}
 </style>
 <div id="profit" hidden>
@@ -333,7 +337,7 @@ legend{padding:0}
   <div class="hf"><label class="l" for="fAmt">Amount (₹)</label><input class="field" id="fAmt" type="number" min="0.01" step="0.01" inputmode="decimal" required></div>
   <div class="hf"><label class="l" for="fDisc">Discount (₹), optional</label><input class="field" id="fDisc" type="number" min="0" step="0.01" inputmode="decimal"></div>
   <p class="mut" id="netT" hidden></p>
-  <div class="hf"><label class="l" for="fDays">Days to pay</label><input class="field" id="fDays" type="number" min="0" max="3650" step="1" inputmode="numeric" required></div>
+  <div class="hf"><label class="l" for="fDays">Days to pay</label><input class="field" id="fDays" type="number" min="-3650" max="3650" step="1" required></div>
   <div class="hf"><span class="l" id="dueL">Or pick the due date</span><button type="button" class="field pick" id="fDueB" aria-labelledby="dueL fDueT" aria-haspopup="dialog"><span class="n" id="fDueT"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4.5" width="14" height="12.5" rx="3"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg></button></div>
   <div class="due prev" id="prev" aria-live="polite"></div>
   <fieldset><legend class="l">Payment</legend><div class="seg"><label><input type="radio" name="status" value="none"><span>Not paid</span></label><label><input type="radio" name="status" value="part"><span>Partially paid</span></label><label><input type="radio" name="status" value="full"><span>Fully paid</span></label></div></fieldset>
@@ -481,7 +485,7 @@ function arrange(on){
   moves.forEach(x=>x.cancel?x.cancel():clearTimeout(x));moves=[];
   B.classList.toggle('exp',on);
   if(calm()||!was[0].width||$('#home').hidden){T.forEach(t=>t.classList.toggle('v',on));hero.classList.remove('moving');return}
-  hero.classList.add('moving');scrollTo(0,0);
+  hero.classList.add('moving');$('#home').scrollTop=0;
   const gap=on?GAP:80,ease='cubic-bezier(.22,1,.36,1)',now=T.map(t=>t.getBoundingClientRect());
   T.forEach((t,i)=>{
     const a=was[i],b=now[i];
@@ -507,7 +511,7 @@ function dueCell(b,dateFirst){
   return `<button type="button" class="due ${f?'ok':tone(n)}" data-due="${esc(b.id)}" title="Change due date" aria-label="${t}, due ${d}. Change due date for ${esc(b.party+' '+b.bill)}"><b>${dateFirst?d:t}</b><span class="n">${dateFirst?t:'Due '+d}</span>${I.edit}</button>`;
 }
 const whoCell=(b,tag)=>`<div class="who"><b>${esc(b.party)}</b><span class="mut">${esc(b.bill)} ${tag?`<span class="tag">${tag}</span>`:''}</span></div>`;
-const dateCell=b=>`<div class="dt"><span class="lb">Bill date</span><span class="n">${fmt(b.date)}</span><span class="mut n">${+b.days} days to pay</span></div>`;
+const dateCell=b=>`<div class="dt"><span class="lb">Bill date</span><span class="n">${fmt(b.date)}</span><span class="mut n">${+b.days} ${Math.abs(b.days)===1?'day':'days'} to pay</span></div>`;
 function row(b){
   const e=esc(b.id),nm=esc(b.party+' '+b.bill);
   return `<div class="row" data-id="${e}">${dueCell(b)}${whoCell(b,b.date<from?'Carried over':'')}${dateCell(b)}
@@ -624,8 +628,8 @@ function closeForm(){
 }
 /* days and due date always match: change one and the other follows */
 let duePick=''; /* set when the due date was chosen on the calendar, so a new bill date keeps it */
-const dueNow=()=>{const n=$('#fDays').value;return n!==''&&+n>=0&&+n<=3650?plus($('#fDate').value,Math.floor(+n)):''};
-const setDue=d=>{duePick=d;$('#fDays').value=Math.max(0,num(d)-num($('#fDate').value));$('#fDays').dispatchEvent(new Event('input',{bubbles:true}));duePick=d};
+const dueNow=()=>{const n=$('#fDays').value;return n!==''&&Math.abs(+n)<=3650?plus($('#fDate').value,Math.trunc(+n)):''};
+const setDue=d=>{duePick=d;$('#fDays').value=num(d)-num($('#fDate').value);$('#fDays').dispatchEvent(new Event('input',{bubbles:true}));duePick=d};
 function sync(){
   const t=val('type'),rev=t==='revenue',s=val('status');
   $('#dt').textContent=(editing?'Edit ':'Add ')+t;$('#partyL').textContent=rev?'Customer name':'Vendor name';$('#save').textContent=editing?'Save changes':'Save '+t;
@@ -634,7 +638,7 @@ function sync(){
   const am=+$('#fAmt').value,di=+$('#fDisc').value;$('#netT').hidden=!(am>0&&di>0&&di<am);$('#netT').textContent='To pay after discount: '+inr(r2(am-di));
   $('#paidBox').hidden=s!=='part';$('#fDateT').textContent=fmt($('#fDate').value);
   const d=$('#fDate').value,n=$('#fDays').value,P=$('#prev'),dd=dueNow();$('#fDueT').textContent=dd?fmt(dd):'Pick a date';
-  if(d&&n!==''&&+n>=0&&+n<=3650){const b={date:d,days:Math.floor(+n)},k=left(b);P.className='due prev '+(s==='full'?'ok':tone(k));P.innerHTML=`<span>Due on ${fmt(dueOn(b))}</span><b class="n">${s==='full'?'Paid':leftTxt(k)}</b>`}
+  if(dd){const b={date:d,days:Math.trunc(+n)},k=left(b);P.className='due prev '+(s==='full'?'ok':tone(k));P.innerHTML=`<span>Due on ${fmt(dueOn(b))}</span><b class="n">${s==='full'?'Paid':leftTxt(k)}</b>`}
   else{P.className='due prev';P.textContent='Enter the bill date and days to see the due date'}
 }
 /* Save runs from a click, not a form submit: preview frames can block submits */
@@ -669,7 +673,7 @@ async function save(){
   if(!$('#fBill').value.trim())E.fBill='Enter the bill number';
   if(!$('#fParty').value.trim())E.fParty='Enter the '+(type==='revenue'?'customer':'vendor')+' name';
   if(!(amount>0))E.fAmt='Enter the amount';
-  if(days===''||!Number.isInteger(+days)||+days<0||+days>3650)E.fDays='Enter whole days, 0 or more';
+  if(days===''||!Number.isInteger(+days)||Math.abs(+days)>3650)E.fDays='Enter whole days, such as 15, 0 or -1';
   if(!(disc>=0))E.fDisc='Discount cannot be negative';
   else if(amount>0&&disc>=amount)E.fDisc='Must be less than the bill amount';
   const pay=r2(amount-disc);
@@ -728,7 +732,7 @@ function statusMenu(a,id){
   openPop(a,()=>`<div role="menu">${Object.keys(ST).map(k=>`<button class="mi${k===b.status?' cur':''}" role="menuitemradio" aria-checked="${k===b.status}" data-s="${k}" data-i="${esc(id)}"><i class="dot ${k}"></i>${ST[k]}</button>`).join('')}</div>`);
 }
 $('#range').addEventListener('click',e=>openCal(e.currentTarget,{range:true,a:from,b:to}));
-$('#fDueB').addEventListener('click',e=>openCal(e.currentTarget,{a:dueNow()||$('#fDate').value,min:$('#fDate').value,max:plus($('#fDate').value,3650),due:true}));
+$('#fDueB').addEventListener('click',e=>openCal(e.currentTarget,{a:dueNow()||$('#fDate').value,min:plus($('#fDate').value,-3650),max:plus($('#fDate').value,3650),due:true}));
 $('#fDateB').addEventListener('click',e=>openCal(e.currentTarget,{a:$('#fDate').value,max:today()}));
 pop.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;
@@ -736,7 +740,7 @@ pop.addEventListener('click',e=>{
   else if(d.s){const b=bills.find(x=>x.id===d.i);closePop();if(d.s!==b.status||d.s==='part')setStatus(d.i,d.s)}
   else if(d.nav){const x=new Date(Date.UTC(cal.y,cal.m-1+ +d.nav,1));cal.y=x.getUTCFullYear();cal.m=x.getUTCMonth()+1;recal(`[data-nav="${d.nav}"]`)}
   else if(d.d&&cal.due){closePop();setDue(d.d);$('#fDueB').focus()}
-  else if(d.d&&!cal.range){$('#fDate').value=d.d;closePop();if(duePick)setDue(duePick<d.d?d.d:duePick);sync();$('#fDateB').focus()}
+  else if(d.d&&!cal.range){$('#fDate').value=d.d;closePop();if(duePick)setDue(duePick);sync();$('#fDateB').focus()}
   else if(d.d&&cal.b){cal.a=d.d;cal.b=null;recal(`[data-d="${d.d}"]`)}
   else if(d.d){[from,to]=[cal.a,d.d].sort();preset='custom';closePop();render()}
 });
@@ -753,7 +757,7 @@ $('#dlg').addEventListener('click',e=>{if((downOut&&e.target===$('#dlg'))||e.tar
 /* ---------- pages and clicks ---------- */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let page=null,turn=0;
-function swap(p){$('#home').hidden=p;$('#profit').hidden=!p;scrollTo(0,0);shell()}
+function swap(p){$('#home').hidden=p;$('#profit').hidden=!p;$('#home').scrollTop=$('#profit').scrollTop=0;shell()}
 /* the logo covers the screen while one page is replaced by the other */
 async function show(){
   const p=location.hash==='#profit';if(p===page)return;
