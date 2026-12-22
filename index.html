@@ -612,7 +612,7 @@ L.addEventListener('close',()=>{if(!signedIn)L.showModal()}); /* pressing Esc tw
 /* static login: remembered until this tab is closed */
 const SKEY='tara-signed-in';
 const checkLogin=(em,pw)=>{
-  if(!LOGIN_PASSWORD||LOGIN_PASSWORD==='CHANGE-THIS-PASSWORD')return 'Password is not set yet. Set LOGIN_PASSWORD in the file.';
+  if(!LOGIN_PASSWORD||LOGIN_PASSWORD==='admin123')return 'Password is not set yet. Set LOGIN_PASSWORD in the file.';
   return em.toLowerCase()===LOGIN_EMAIL.toLowerCase()&&pw===LOGIN_PASSWORD?'':'Wrong email or password';
 };
 $('#lf').addEventListener('submit',e=>e.preventDefault());
